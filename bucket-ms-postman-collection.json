@@ -1,0 +1,124 @@
+{
+  "info": {
+    "name": "Bucket MS - S3 Presigned URLs",
+    "description": "Colección para probar el servicio de URLs prefirmadas de S3",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Generar URLs Prefirmadas - Un archivo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"documento.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"fileSize\": 1048576\n    }\n  ],\n  \"expiresIn\": 3600\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "Generar URLs Prefirmadas - Múltiples archivos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"documento.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"fileSize\": 1048576\n    },\n    {\n      \"fileName\": \"imagen.jpg\",\n      \"contentType\": \"image/jpeg\",\n      \"fileSize\": 524288\n    },\n    {\n      \"fileName\": \"video.mp4\",\n      \"contentType\": \"video/mp4\",\n      \"fileSize\": 10485760\n    }\n  ],\n  \"expiresIn\": 3600\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "Generar URLs Prefirmadas - Tiempo corto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"archivo.txt\",\n      \"contentType\": \"text/plain\",\n      \"fileSize\": 1024\n    }\n  ],\n  \"expiresIn\": 300\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "Error - Archivo no permitido",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"script.exe\",\n      \"contentType\": \"application/x-msdownload\",\n      \"fileSize\": 1024\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "Error - Archivo muy grande",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"archivo.zip\",\n      \"contentType\": \"application/zip\",\n      \"fileSize\": 150000000\n    }\n  ]\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    }
+  ]
+} 

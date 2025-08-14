@@ -1,0 +1,172 @@
+{
+  "info": {
+    "name": "File Upload System - Complete",
+    "description": "Sistema completo de subida de archivos con confirmación en base de datos",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Generar URLs Prefirmadas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"documento.pdf\",\n      \"contentType\": \"application/pdf\",\n      \"fileSize\": 1048576,\n      \"uploadedBy\": \"usuario@ejemplo.com\"\n    },\n    {\n      \"fileName\": \"imagen.jpg\",\n      \"contentType\": \"image/jpeg\",\n      \"fileSize\": 524288,\n      \"uploadedBy\": \"usuario@ejemplo.com\"\n    }\n  ],\n  \"expiresIn\": 3600\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "2. Confirmar Subida de Archivo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"fileId\": \"{{fileId}}\",\n  \"s3Url\": \"https://auna-test.s3.us-east-1.amazonaws.com/uploads/archivo-subido.pdf\",\n  \"uploadedBy\": \"usuario@ejemplo.com\"\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/file-uploads/confirm",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["file-uploads", "confirm"]
+        }
+      }
+    },
+    {
+      "name": "3. Obtener Todos los Archivos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/file-uploads",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["file-uploads"]
+        }
+      }
+    },
+    {
+      "name": "4. Obtener Archivos por Estado",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/file-uploads/status/uploaded",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["file-uploads", "status", "uploaded"]
+        }
+      }
+    },
+    {
+      "name": "5. Obtener Archivo Específico",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/file-uploads/{{fileId}}",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["file-uploads", "{{fileId}}"]
+        }
+      }
+    },
+    {
+      "name": "6. Limpiar Archivos Expirados",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "http://localhost:3000/file-uploads/cleanup",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["file-uploads", "cleanup"]
+        }
+      }
+    },
+    {
+      "name": "7. Estados Disponibles",
+      "item": [
+        {
+          "name": "Archivos Pendientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/file-uploads/status/pending",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["file-uploads", "status", "pending"]
+            }
+          }
+        },
+        {
+          "name": "Archivos Subidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/file-uploads/status/uploaded",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["file-uploads", "status", "uploaded"]
+            }
+          }
+        },
+        {
+          "name": "Archivos Fallidos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/file-uploads/status/failed",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["file-uploads", "status", "failed"]
+            }
+          }
+        },
+        {
+          "name": "Archivos Expirados",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:3000/file-uploads/status/expired",
+              "protocol": "http",
+              "host": ["localhost"],
+              "port": "3000",
+              "path": ["file-uploads", "status", "expired"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+} 

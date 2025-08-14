@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "Upload Test - S3 Presigned URLs",
+    "description": "Colección para probar la subida de archivos usando URLs prefirmadas",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. Obtener URLs Prefirmadas",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"files\": [\n    {\n      \"fileName\": \"test.txt\",\n      \"contentType\": \"text/plain\",\n      \"fileSize\": 1024\n    },\n    {\n      \"fileName\": \"test.jpg\",\n      \"contentType\": \"image/jpeg\",\n      \"fileSize\": 524288\n    }\n  ],\n  \"expiresIn\": 3600\n}"
+        },
+        "url": {
+          "raw": "http://localhost:3000/s3/presigned-urls",
+          "protocol": "http",
+          "host": ["localhost"],
+          "port": "3000",
+          "path": ["s3", "presigned-urls"]
+        }
+      }
+    },
+    {
+      "name": "2. Subir archivo de texto",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/plain"
+          }
+        ],
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "test.txt"
+          }
+        },
+        "url": {
+          "raw": "{{presignedUrl1}}",
+          "host": ["{{presignedUrl1}}"]
+        }
+      }
+    },
+    {
+      "name": "3. Subir imagen",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "image/jpeg"
+          }
+        ],
+        "body": {
+          "mode": "file",
+          "file": {
+            "src": "test.jpg"
+          }
+        },
+        "url": {
+          "raw": "{{presignedUrl2}}",
+          "host": ["{{presignedUrl2}}"]
+        }
+      }
+    }
+  ]
+} 
